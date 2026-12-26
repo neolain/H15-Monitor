@@ -1,0 +1,211 @@
+CURRENT FEATURES — beta 0.32
+Developer: Neolain
+Connection: configurable local address, poll interval, optional unsaved token,
+automatic retry on connection failure, saved nonsecret connection settings.
+Fixed-width connection button: Connect, Connecting, Connected or Reconnecting;
+no duplicate connection clicks during polling; Disconnect restores Connect.
+First launch or missing/invalid address: "enter address" placeholder; blank or
+placeholder never initiates a network request. Valid saved addresses retained.
+Optional masked API token in Settings; Save applies in memory, reconnect to use,
+Cancel discards changes; token never persisted.
+Auto-connect on launch (default enabled) uses the last confirmed successful
+address; first successful connection must be manual on new/older settings.
+Disable in Settings; failed attempts do not replace confirmed address.
+Live: BTC/LTC hashrate, board and VRM temperatures, power, voltage, efficiency,
+frequency, mode, shares, error rates, cooling targets, fan RPM and duty, uptime,
+Wi-Fi, firmware, power fault; missing fields remain unavailable.
+History: local SQLite, time-range charts, recent samples table, full sample CSV,
+per-chip CSV, automatic cooling setting change notes, manual experiment notes.
+Alert: configurable VRM popup and bell. Read-only: allowlisted GET requests only.
+
+Interface: THOR OS-inspired dark green panels, lime accents, dark tabs and
+dropdowns, coordinated chart/tooltip colors, scrollable live dashboard.
+Dark themed checkboxes throughout, including hover, checked and disabled states.
+Chart hover: nearest original sample, timestamp, all plotted values with units,
+color-matched markers, synchronized vertical cursor, refresh-aware tooltip.
+
+Startup: windowless Windows launcher, local startup error log and optional
+console diagnostic launcher.
+
+Window chrome: native Windows 11 green title bar, matching text and border,
+with dark-mode fallback where available; normal OS window controls retained.
+
+Adaptive layout: measured startup size limited to the available desktop work
+area; dashboard scrollbar hidden when content fits, consistently dark when
+needed, with mouse wheel, thumb dragging and track paging.
+
+ASIC chips: auto-hiding dark scrollbar, mouse wheel, thumb and track controls;
+stable chip rows preserve browsing position during live updates. Chip-history
+tuning tables now use a matching dark horizontal scrollbar instead of the
+default white OS bar.
+
+Application icon: miniature H15 artwork, Windows multi-resolution ICO, PNG
+fallback, stable taskbar identity and optional desktop shortcut creator.
+
+Settings: separate themed window; saved Celsius/Fahrenheit display across live,
+charts, history and chips; seconds or hours/minutes/seconds uptime; 12/24-hour
+local time; independent minimize/close to tray preferences (minimize default).
+Windows tray: H15 icon, Open, Settings, Alerts, Exit; background logging while
+hidden; normal window fallback if notification-area icon cannot be installed.
+Alerts: separate window; migrated maximum VRM threshold; independent minimum
+and maximum fan RPM and BTC/LTC hashrate thresholds; blank disables individual
+rules; nonmodal warning, bell and persistent local alerts.log. No miner control.
+History: selected telemetry chart plus separate BTC and LTC rate panels with
+shared timestamp, crosshairs, markers and readout; contrasting colors and layered solid stroke widths; clickable legends toggle
+individual traces for the session, without changing recorded values or hover
+readouts. Missing samples remain gaps, including in downsampled charts. Dark overflow scrollbar; newest
+2,000 table samples within the selected period, with all stored samples retained.
+History and ASIC tables: click headers to sort ascending, descending, default.
+
+Best shares: live BTC/LTC miner all-time and session difficulty; local recorded
+maximums and first-observed timestamps per miner address, reconstructed from
+existing saved samples and retained across miner/program restarts as long as
+history is retained. BTC/LTC best-share history graph modes, synchronized rate
+chart hover, sortable four-field difficulty table, raw values in full CSV export.
+
+Single-instance startup: shared data-folder OS lock across supported launchers
+and installation folders; duplicate warning with system tray hint; automatic
+lock release on process termination. Older unguarded versions must be exited
+before upgrading.
+
+Best-share display: saved full or abbreviated K/M/G/T/P formats across live,
+personal records, history table, share chart axes and hover; original API values
+remain in history and CSV; numeric sorting unchanged.
+
+Pool and diagnostic monitoring (beta 0.14)
+- Live active BTC/Scrypt pool summary and scrollable Pools & diagnostics tab.
+- Active primary/split/backup host/port, configured/backup endpoint, weight,
+  state, counters, difficulty, job age, latency, queue depth, miner-side pool
+  hashrate; notes when observed active endpoints change; per-pool CSV export.
+- Algorithm-tagged board accepted/rejected share counters; separate pool counts.
+- Core current: reported device current, log-measured per-board current, and
+  W/V estimated per-board current; input voltage, source log timestamp.
+- Board ASIC frame/candidate, bad tag, CRC and queue drop counters, log RX/drop/TX
+  failures; device nonce mismatch, stale/duplicate/low-diff and transport errors.
+- Recovery state/reason, attempts, retry and nonce age, error counters and rates
+  when firmware exposes them; BTC register effective estimate; thermal tuning
+  limits with existing Celsius/Fahrenheit preference (not shutdown thresholds).
+- ASIC diagnostics toggle: raw hardware/tuning counters, one-minute rates,
+  verified nonces, sample windows, effective rate and genuinely measured voltage.
+- Additional history graph categories with synchronized hover and matching
+  sortable table columns; horizontal scrolling when columns exceed width.
+- Additional fields in existing SQLite samples/chip records and CSV exports;
+  legacy rows remain intact and missing data remains blank.
+- Read-only optional local pool and log GET endpoints; no block alerts or
+  remote pool account access. Pool records omit worker names and passwords.
+
+Beta 0.15 chip health and tuning diagnostics:
+- Live per-chip effective/reported BTC rate in TH/s or local estimated LTC rate in MH/s,
+  rate source, board set voltage, frequency, lifetime-since-boot error rate,
+  firmware BTC 1-minute and monitor-calculated 1/5/60-minute error rates.
+- Recent error health bands and low-rate comparison against same-board,
+  same-frequency, same-rate-source peers (minimum three chips; <70% median).
+  These are diagnostic heuristics, not manufacturer limits or fault diagnoses.
+- Six optional per-algorithm chip alert thresholds (1/5/60 min); one alert per
+  chip/window threshold crossing; blank disables; local warning and alerts.log.
+- Chip history & tuning tab: individual chip selector, period, solid rate and
+  error charts with synchronized hover, sortable observed tuning comparison
+  periods and full chip CSV export; latest 20,000 polls per displayed period.
+- Record observed board set voltage/frequency/mode and individual chip frequency
+  changes in sample notes. Board frequency and set voltage graphs and table.
+- New data stored in existing JSON payloads without destructive migration;
+  previous raw values remain readable; missing old derived windows stay blank.
+- No fan, voltage, frequency, firmware, mining stop or other control commands.
+
+Beta 0.16 graph readability:
+- Color-keyed, wrapping, clickable legends on all main and chip history graphs;
+  muted struck-out labels identify hidden lines, including single-line charts.
+- Chip graph labels: chip hashrate (green), 1 min HW errors (teal), 5 min HW
+  errors (orange), 60 min HW errors (purple). Labels remain when data is missing.
+- Synchronized point markers and shared color-keyed chip hover readout/tooltip;
+  adaptive multi-column tooltip fits compact charts and survives live refresh;
+  hidden-series values remain available. Optional chip line-end labels, off
+  initially, shown for current endpoints when space permits.
+- Higher chip hashrate axis precision; no changes to data or read-only API.
+
+Beta 0.17 chip rate units:
+- Automatic algorithm-specific chip hashrate units (BTC TH/s; LTC MH/s) in
+  live ASIC tables, history chart titles, axes, legends, hover and line-end
+  labels, and tuning averages. Mixed-algorithm cells include their unit.
+- Existing GH/s chip storage and CSV export unchanged; numeric sorting and
+  chip health calculations continue to use normalized values.
+
+Beta 0.18 restart continuity:
+- Restore recent per-chip counter history from SQLite when connecting; preserve
+  1/5/60-minute rolling error calculations across short monitor restarts when
+  miner uptime, counter and tuning continuity are consistent.
+- Same-host history only; offline/missing samples, long gaps, reboots, reset
+  counters and tuning changes still invalidate affected calculated windows.
+- No invented samples, historical rewriting, schema changes or new API commands.
+
+Beta 0.19 historical continuity:
+- Rebuild missing historical 1/5/60-minute chip error values from stored raw
+  counters when continuity and known tuning permit; retain existing valid
+  readings, true gaps and original database/CSV values.
+- Read up to 2,000 pre-range warm-up polls separately from the visible range.
+- Report recovered error value count in chip history; tolerate nearby actual
+  boundary samples for longer windows without fabricating counter readings.
+
+Firmware logs and lifecycle diagnostics (beta 0.20):
+- Separate Firmware logs & events window, automatic follow-tail, search,
+  category filters, both scrollbars, filtered CSV export of all saved matches.
+- Persistent local archive of observed log lines and observed state events,
+  deduplicated by host and log identity; no automatic retention deletion.
+- Unredacted local firmware log archive (beta 0.21): original message text,
+  including private fields, is preserved in viewer and CSV. Previously redacted
+  messages are restored if the identical original log identity is retrieved again.
+  Original miner timestamps are preserved; PC observation time is separate.
+- Startup/board initialization, reset reasons, recovery, voltage transitions,
+  power/voltage messages, warnings/errors, routine telemetry and other categories.
+- Observed restart detection using miner uptime decreases, persisted across
+  monitor restarts; startup shading (first 180 s) and restart markers on both
+  main history and individual chip graphs. Unobserved restarts may be missed.
+- Configurable startup chip-HW warning grace, 0–900 s, 180 s by default.
+  Existing thermal, fan and hashrate alert thresholds remain active.
+- Board ready/paused/isolated/valid flags, initialization and measured-voltage/
+  power state observations; rail command state is not verified by inference.
+- Distinct global algorithm HW counters, native BTC register interval errors
+  and count-weighted rate across reporting chips, existing chip diagnostics,
+  nonce, pool rejection and communication counters remain separate.
+- All newly collected sample fields stored in existing SQLite history and CSV;
+  logs are collected from the existing allowlisted GET endpoint, typically
+  every 20 seconds or configured poll interval if longer, while connected.
+- Beta 0.22: log-specific 10-second socket timeout, response validation,
+  automatic retry with bounded backoff, persistent retry status, last attempt/
+  success, error detail and request counts in the log window and sample history.
+  No stale log-derived telemetry on failed fetches; archived lines preserved.
+- Firmware log retry details stay in the log viewer, diagnostics and history,
+  not the main connection banner.
+
+Release packaging: runtime files, launchers, icons and documentation only;
+development verification scripts and sample fixture excluded.
+
+Mouse wheel: main-window viewport scrolling is scoped to the selected tab and
+actual pointer location. Separate firmware log and other dialog windows cannot
+scroll the dashboard or Pools & diagnostics behind them.
+
+Appearance & settings (beta 0.27):
+- Seven categorized Settings tabs, Apply/Save/Cancel, tab-specific defaults,
+  last-tab restoration, preview and existing preference migration.
+- Comfortable (default), Compact or Large table density; alternating rows,
+  clearer headings, optional header dividers, row hover, diagnostic row colors,
+  saved widths and truncated-cell tooltips in native data tables.
+- Numeric alignment, existing sortable columns and tuning-run sort arrows;
+  stable live data row identity and scroll position when rows remain present.
+- Shared styling for dashboard and diagnostic key/value rows, firmware log
+  density/striping/severity, and a scrollable session alert history table.
+- Alert thresholds are configured in the Alerts settings tab; current-session
+  triggered warnings remain in the separate Alerts window.
+- Native table cell-level colors and full-height vertical grid lines are not
+  implemented; header borders and diagnostic row colors are used instead.
+
+Chip analysis & layout (beta 0.28):
+- Fixed three visible tuning rows by default (1–5 in Settings), manual collapse,
+  independent tuning period and stable layout as the row count changes.
+- Adjustable graph divider, optional saved layout, performance summary and
+  matched board peers; rate variation, min/max, temperature, peak hardware
+  error and threshold sample fractions where data is available.
+- Show period / Live range, comparison baseline, persistent chip experiment
+  notes, startup exclusion for tuning summaries; latest 20,000 polls per view.
+- Graphs & layout settings tab; native window background dragging in restored
+  mode, without intercepting interactive widgets. No changes to miner controls.

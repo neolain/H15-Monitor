@@ -1,0 +1,321 @@
+Harlo H15 Monitor — beta 0.32 — 2026-12-26
+- Replace the chip-history tuning table's native horizontal scrollbar with a
+  program-themed dark scrollbar so the bottom bar matches the rest of the UI.
+- Preserve the existing horizontal scrolling behavior, including thumb dragging,
+  auto-hide when not needed, and live table updates.
+- All 109 offline regression checks passed under Linux/Xvfb, including a smoke
+  check that confirms the custom horizontal scrollbar is used and visible.
+  Existing SQLite resource warnings remain; native Windows and live miner
+  testing pending.
+
+Harlo H15 Monitor — beta 0.31 — 2026-12-26
+- Fix chip hover tooltip disappearing when graph height is limited. Adapt
+  tooltip into multiple columns and use chart margins if needed; no layout
+  resizing. Show timestamp, hashrate and all three HW error windows, with
+  correct units, matching markers and unavailable values.
+- Preserve hovered sample display across redraws/live refreshes; clear when
+  leaving the chart or tab. Existing synchronized readout retained.
+- All 109 offline regression checks passed under Linux/Xvfb; also verified
+  tooltip at a 100-pixel chart height. Existing SQLite resource warnings
+  remain; native Windows and live miner testing pending.
+
+Harlo H15 Monitor — beta 0.30 — 2026-12-26
+- Main Connect button now displays Connecting, Connected or Reconnecting as
+  appropriate; Disconnect restores Connect. Fixed width prevents layout shifts.
+- Disable redundant connection attempts while polling; retain green connected
+  styling. Local logging errors do not falsely indicate loss of telemetry.
+- All 106 offline regression checks passed under Linux/Xvfb. Existing SQLite
+  resource warnings remain; native Windows and live miner testing pending.
+
+Harlo H15 Monitor — beta 0.29 — 2026-12-26
+- Theme all ttk checkboxes, including Line-end labels, firmware log Auto-scroll
+  and Settings, with dark unchecked/hover states and a lime checked state.
+- Preserve checkbox commands, keyboard interaction and existing preferences.
+- All 103 offline regression checks passed under Linux/Xvfb. Existing resource
+  warnings remain; native Windows and live miner testing pending.
+
+Harlo H15 Monitor — beta 0.28 — 2026-12-26
+- Fixed three-row tuning table by default, with scrollbars and manual collapse;
+  no automatic resizing as observations arrive. Graph divider is adjustable
+  and can be remembered. New Graphs & layout settings tab.
+- Independent tuning-history range, selected-period graph view, comparison
+  baseline, persistent chip/period notes and optional startup exclusion.
+- Chip performance summary, peak errors, threshold sample fractions, matched
+  peer median and best qualifying peer. Missing data stays unavailable.
+- Background window dragging in normal/restored mode for main window and
+  program dialogs. Interactive controls, charts, scrollbars and text unaffected.
+- Beginner-friendly README, newest-first changelog, developer attribution
+  changed to Neolain throughout the release. No verification scripts shipped.
+- Existing local history/settings remain in use; read-only API unchanged.
+- 101 offline regression checks passed under Linux/Xvfb. Existing SQLite
+  resource warnings remain; native Windows and live miner testing pending.
+
+Harlo H15 Monitor — beta 0.27 — 2026-12-26
+- Reorganized Settings into Connection, Units & formats, Table appearance,
+  Alerts, System tray and About. Added Apply, Save, Cancel, per-tab defaults,
+  remembered tab, and a live table-style preview. Threshold configuration now
+  lives under Settings; Alerts displays triggered warnings from this session.
+- Shared table appearance: Compact/Comfortable/Large density (Comfortable
+  default), alternating rows, brighter bold headings, optional header borders,
+  row hover, diagnostic row colors, numeric alignment, saved column widths,
+  truncated-cell tooltips, sort arrows and stable tuning-run selection/scroll.
+- Dashboard and diagnostics key/value rows use shared density/striping/hover;
+  firmware text viewer respects density, striping and severity coloring, with
+  retained log position/selection where original lines remain available.
+- Native ttk Treeview limitations: dividers are header-only and diagnostic
+  foreground is per row rather than individual cells. Existing chart, raw
+  database, archive, exports, API access and monitoring logic remain intact.
+- Release excludes development verification scripts and sample fixtures.
+
+Harlo H15 Monitor — beta 0.26 — 2026-12-26
+Fixed application-wide wheel bindings that allowed scrolling in firmware logs
+to move Pools & diagnostics. Main-window wheel handling is now restricted to
+its own top-level window, selected viewport and actual pointer location.
+Preserved native log scrolling, scrollbar dragging and active-tab scrolling.
+All 86 offline regression checks passed under Linux/Xvfb, including five new
+window-scrolling checks. Existing nonfatal SQLite/Tk warnings remain; native
+Windows/live miner testing pending. No telemetry or settings changes.
+
+Harlo H15 Monitor — beta 0.25 — 2026-12-26
+Removed all 19 development verification scripts and the telemetry fixture
+from the user-facing ZIP. Renamed verification modules outside the release
+to feature-based names without the test prefix, updated imports and used
+explicit discovery. Future releases should continue excluding verification
+files; retain regression checks separately. Runtime code is unchanged except
+for version metadata. All 81 offline regression checks passed under Linux/Xvfb.
+Native Windows/live miner testing pending; existing settings and history
+are unchanged.
+
+Harlo H15 Monitor — beta 0.24 — 2026-12-26
+Renamed all fifteen version-numbered test modules to feature-based names and
+updated inter-test imports. Added Auto-connect on launch in Settings, enabled
+by default but gated on a successfully received online telemetry sample.
+Saves the last confirmed address separately from the last entered address;
+failed attempts and unconfirmed legacy settings cannot trigger a new automatic
+connection. One successful manual connection is required on upgrade from
+older settings. Disconnect cancels a pending startup connection. API token
+remains session-only. Removed firmware log retry text from the main connection
+status; dedicated log fields, log viewer, retry behavior and archiving are
+unchanged. 81 offline regression tests passed under Linux/Xvfb, including six
+new tests. Existing SQLite resource/Tk callback warnings remain; actual Windows
+and miner testing pending. No API writes or database schema changes.
+
+Harlo H15 Monitor — beta 0.23 — 2026-12-26
+Replaced hardcoded first-launch miner address with "enter address" placeholder.
+Missing, unreadable, malformed or non-object settings files and missing/invalid
+address values fall back to the placeholder. Valid saved addresses are retained.
+Empty/placeholder entries cannot start network requests and are saved as empty.
+Moved the optional API token from the main connection bar to a masked field in
+Settings. Save applies the token in memory; Cancel leaves it unchanged. Reconnect
+for a changed token to take effect; tokens are not written to settings or disk.
+No changes to telemetry, existing history, firmware logging or miner controls.
+75 automated tests passed under Linux/Xvfb; native Windows/live testing pending.
+
+Harlo H15 Monitor — beta 0.22 — 2026-12-26
+Improved optional firmware history polling after intermittent failures reported
+on beta 0.21. Log requests use a 10-second socket timeout (previously 5), with
+validation of the returned logs array, next-eligible-poll retry and bounded
+backoff. Failures remain visible until a successful request, with last attempt,
+last successful retrieval, actual error and request counts in the log viewer
+and sample history/CSV. Existing archived logs are preserved without redaction;
+failed requests do not supply stale log-derived telemetry. No API write commands
+or changes to thermal alert settings. 72 automated tests passed under Linux/Xvfb.
+Actual H15/Windows testing pending; cause of the miner's failed responses is not
+confirmed. HTTP history polling is still used, not the live WebSocket stream.
+
+Harlo H15 Monitor — beta 0.21 — 2026-12-25
+Removed automatic firmware log redaction at the user's request. Newly observed
+nonblank log lines are stored verbatim and shown/exported without redaction.
+Restore previously redacted text only when the same original log identity is
+retrieved again, preserving first observation time and avoiding duplicates.
+No changes to polling, retention, filtering, other telemetry or miner controls.
+66 automated tests passed under Linux/Xvfb; Windows/live testing pending.
+
+Harlo H15 Monitor — beta 0.20 — 2026-12-25
+Added Firmware logs & events window with category filters, search, follow-tail,
+horizontal/vertical scrolling and filtered CSV export. Existing read-only log
+poll captures unique observed messages in the history database across program
+restarts; credentials and common identifying fields are redacted best-effort.
+Added observed miner restart detection via uptime decrease, board initialization,
+ready/paused/isolated/valid flags, voltage/power-based rail state observations,
+recovery transitions and archived firmware startup/voltage/power messages.
+Startup warm-up shading and observed restart markers on main and chip charts;
+configurable startup chip-HW alert grace (0–900 s, default 180 s), with VRM,
+fan and hashrate alerts unaffected. New distinct global algorithm HW counters
+and BTC register 1m count/rate graphs, reporting chip coverage and diagnosis
+labels; existing native chip counter history remains unchanged. New telemetry
+and events do not backfill older missing data. No control commands added.
+64 automated tests passed under Linux/Xvfb; offline actual log parsing also
+verified. Native Windows and physical miner operation remain untested.
+
+Harlo H15 Monitor — beta 0.19 — 2026-12-25
+Reconstruct missing historical chip error rates in the selected-chip viewer
+from saved cumulative counters, including pre-range warm-up samples and short
+verified monitor restart gaps. Preserve existing valid values and true gaps.
+For longer rolling windows, permit a nearby observed boundary sample within
+normal timing tolerance on either side when a restart spans the boundary.
+Show the number of recovered values in the history header. No historical
+records are overwritten; raw CSV data and read-only API are unchanged.
+58 automated tests passed under Linux/Xvfb; native Windows/live testing pending.
+
+Harlo H15 Monitor — beta 0.18 — 2026-12-25
+Fixed calculated rolling chip error windows restarting from empty memory on
+every connection. Replays recent host-scoped raw SQLite samples and validates
+uptime, tuning and counters before continuing across a brief restart. Preserves
+real gaps, offline samples, tuning changes, counter resets and missing data;
+old recorded blanks are not rewritten. Stores poll/reconnect metadata in the
+existing JSON payload. No changes to CSV schema or miner GET-only permissions.
+51 automated tests passed under Linux/Xvfb; native Windows/live testing pending.
+
+Harlo H15 Monitor — beta 0.17 — 2026-12-25
+Changed individual BTC chip display from GH/s to TH/s and individual LTC chip
+display from GH/s to MH/s. Updated live chip table (including BTC effective
+rate diagnostics), chip chart title/axis, legend, line-end labels, synchronized
+hover and tuning comparison table. Canonical GH/s data, CSV fields, sorting,
+board hashrates, health calculations, settings and read-only API unchanged.
+45 automated tests passed under Linux/Xvfb; native Windows/live testing pending.
+
+Harlo H15 Monitor — beta 0.16 — 2026-12-25
+Added shared top-left color-swatch legends to main history and chip charts.
+Legends wrap to available width and toggle traces by clicking the swatch or
+label, including single-series panels; hidden series are muted and struck out.
+Chip chart legends explicitly name hashrate and 1/5/60-minute hardware errors.
+Added synchronized point markers, shared color-keyed chip hover tooltip when
+space permits, and optional chip line-end labels (off initially, current values
+only). Increased chip hashrate axis precision to distinguish small changes.
+No recording, alerts, API permissions, or database changes. 42 automated tests
+passed under Linux/Xvfb; native Windows display remains unverified.
+
+Harlo H15 Monitor — beta 0.15 — 2026-12-25
+Expanded ASIC live table with rate source, normalized GH/s, since-boot and
+1/5/60-minute error percentages, configured board voltage, recent error health
+and comparable peer-rate indicator. BTC and LTC use different counter pairs;
+BTC native one-minute rate takes precedence when available. Calculated windows
+reset on missing data, counter/uptime resets, tuning changes or long gaps.
+Added per-algorithm 1/5/60-minute chip error thresholds (disabled by default),
+nonmodal alerts and existing persistent alerts.log integration. Added selected
+chip history & tuning tab with synchronized rate/error charts and sortable
+observed configuration periods, automatic frequency/voltage/mode change notes,
+board tuning graphs and new CSV fields. Historical raw chip samples are retained;
+new rolling windows populate as fresh samples accumulate. No write API added.
+
+Harlo H15 Monitor — beta 0.14 — 2026-12-22
+Added Pools & diagnostics tab and active pool summary on live dashboard.
+Reads /v2/miner/pools using GET; records actual connected primary/split/backup
+endpoints, pool allocation and per-pool statistics, connection changes, job age,
+submission latency, counters and miner-side pool hashrate. Added pool CSV export.
+Corrected BTC/LTC accepted/rejected counters to use algorithm-tagged hashboards
+instead of firmware legacy BTC/LTC-named pool counters. Old samples unchanged.
+Added core current (reported, log-measured and explicitly estimated W/V), ASIC
+frames, candidates, CRC, bad tags, queue drops, log RX/drop/TX failure counters,
+share/transport errors, recovery telemetry, BTC register-rate estimate and
+reported thermal tuning limits. Added chip diagnostics toggle with separate
+reported HW/tune errors, minute counters, nonce rates and measured voltage if
+supported. New history graph modes, sortable matching columns, synchronized
+hover, full CSV fields and horizontal scrolling. History logs fetched at most
+once per 20 seconds (or configured longer interval); only recent matching-clock
+readings accepted. Optional endpoint failures do not disable base telemetry.
+Worker names and passwords are not included in new pool records. No block
+notifications, pool-specific web APIs, miner control or new dependencies added.
+33 automated tests passed using anonymized captured API fixtures and Linux/Xvfb.
+Native Windows and live H15 behavior still require verification.
+
+Harlo H15 Monitor — beta 0.13 — 2026-12-22
+Added saved best-share display preference: full numbers (existing default) or
+compact K/M/G/T/P suffixes. Applies to live, recorded personal bests, history
+table, share graph axes and synchronized hover. Changing the preference updates
+existing visible data immediately; numeric sorting, records, CSV and API unchanged.
+
+Harlo H15 Monitor — beta 0.12 — 2026-12-22
+Added OS-backed single-instance protection before GUI initialization, shared
+by windowless and diagnostic launchers. Duplicate launch displays a native
+Windows message with a system tray reminder and exits without polling or logging.
+Lock remains held while minimized/hidden and releases on process termination,
+including forced exit. No telemetry, history schema or UI preference changes.
+
+Harlo H15 Monitor — beta 0.11 — 2026-12-22
+Added separate BTC/LTC miner-reported all-time and session best-share difficulty
+fields on the live dashboard. Added per-address monitor-recorded maximums and
+first observed timestamps reconstructed from the existing SQLite sample history.
+Added BTC best shares and LTC best shares graph options, using solid step traces
+and synchronized hover with both existing hashrate graphs. Selecting either
+option shows all four difficulty fields in the sortable history table. Full CSV
+already includes these raw fields. Supports numeric and compact difficulty values;
+missing data stays blank. No schema changes, no writes to miner, and no added
+packages. All 21 automated tests passed in Linux/Xvfb; live Windows verification
+and the actual historical field availability remain pending.
+
+Harlo H15 Monitor — beta 0.10 — 2026-12-22
+Replaced broken/dotted chart traces with clean solid lines and rounded joins.
+Layered stroke widths and contrasting colors help distinguish overlapping
+readings without offsetting values. Click a multi-line legend to toggle that
+trace for the current session; all values remain available in synchronized
+hover. Improved edge time labels and preserved gaps for missing samples even
+when downsampled. No changes to API, alerts, settings or stored history.
+
+Harlo H15 Monitor — beta 0.09 — 2026-12-22
+Added themed Settings and Alerts windows. Saved Celsius/Fahrenheit, seconds or
+hours/minutes/seconds uptime, 12/24-hour time, and separate minimize/close-to-tray
+preferences (minimize enabled, close disabled). Native Windows notification-area
+icon reuses the H15 ICO and offers Open, Settings, Alerts and Exit. Logging
+continues while hidden; tray failure falls back to ordinary window behavior.
+Added optional min/max RPM alerts for each fan and min/max BTC/LTC hashrate
+alerts; migrated existing VRM warning and log local alerts. Added dedicated BTC
+and LTC history panels synchronized with the selected telemetry chart, using
+nearest original samples, shared hover values, distinctive dash patterns and
+colors. History table now includes hashrates, matching overflow scrollbar,
+stable scrolling, and ascending/descending/default header sorting. ASIC table
+headers also sort. Existing database format, Celsius/ISO storage, GET-only API,
+launchers and all prior data remain unchanged. Windows tray untested natively;
+16 offline and Linux GUI regression tests passed.
+
+Harlo H15 Monitor — beta 0.08 — 2026-12-22
+Added a custom miniature H15 application icon (multi-resolution ICO and PNG),
+loaded before the main window appears. Added a stable Windows taskbar app ID
+and an optional desktop shortcut creator using the icon. Existing launchers,
+read-only telemetry, settings and history are unchanged.
+
+Harlo H15 Monitor — beta 0.07 — 2026-12-22
+Added an auto-hiding custom dark green scrollbar to the ASIC chips table,
+with wheel scrolling, thumb dragging and track paging. Live chip rows update
+in place, preserving scroll position and selection across normal polling.
+No changes to the read-only API, data recording, history or launchers.
+
+Harlo H15 Monitor — beta 0.06 — 2026-12-22
+Replaced the dashboard's native scrollbar with a custom dark track/thumb.
+Automatically hides it when dashboard content fits; restores it on overflow,
+with wheel, thumb dragging and track paging. Startup measures actual widget
+sizes at the current font/DPI and fits the window within the Windows primary
+work area (excluding taskbar), with room for native title bar/borders.
+No changes to monitoring, data schema, connection settings or launchers.
+
+Harlo H15 Monitor — beta 0.05 — 2026-12-22
+Added native Windows title bar, text and border theming to match the green
+interface (Windows 11 DWM colors, dark-mode fallback on older builds).
+Preserved native window controls and all existing monitoring functionality.
+
+Harlo H15 Monitor — beta 0.04 — 2026-12-22
+Matched THOR OS green theme: dark green panels, lime accents, teal power and
+algorithm-specific graph colors, tabs, entries, dropdowns, tables and tooltips.
+Kept footer accessible and added scrolling to live dashboard for smaller windows.
+Read-only API, logging, saved data and windowless launcher unchanged.
+
+Harlo H15 Monitor — beta 0.03 — 2026-12-22
+Added windowless Windows startup via START_MONITOR.vbs / START_MONITOR.pyw.
+The old batch launcher now detaches immediately; the original console launcher
+is retained as START_DIAGNOSTIC.bat. Windowed startup errors are logged locally
+and shown in a message box. No telemetry, history or graph behavior changes.
+
+Harlo H15 Monitor — beta 0.02 — 2026-12-22
+Added synchronized chart hover across all graph modes, showing exact recorded
+time, every plotted series, units and markers. Uses original samples even when
+the display is downsampled; missing/offline data stays unavailable. Hover
+redraws during refresh and clears on leaving the chart or switching tabs.
+Styled notebook tabs and readonly dropdowns for the dark interface, including
+selected and hover states. Existing history schema and read-only API unchanged.
+
+Harlo H15 Monitor — beta 0.01 — 2026-12-22
+Initial read-only desktop monitor. Live BTC/LTC metrics, VRM and board temperatures,
+fan duty and RPM, targets, share and hardware error statistics, chip telemetry,
+SQLite history, charts, CSV export, experiment notes, configurable local VRM
+warning and connection retry. Offline mock API and GUI smoke tested.
